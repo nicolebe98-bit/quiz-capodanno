@@ -127,155 +127,182 @@
           { q: "«Non c'è nulla di nuovo sotto il sole.»", ans: "Bibbia", exp: "Bibbia — Ecclesiaste / Qoelet (1, 9)." },
           { q: "«Ascolta tutte le persone che ti parlano, ma non fidarti di nessuno.»", ans: "Madonna", exp: "Madonna — Tratta da un'intervista rilasciata negli anni '90 sulla gestione del successo." },
           { q: "«Chi ama il denaro non sarà mai sazio di denaro, e chi ama la ricchezza non ne trarrà profitto.»", ans: "Bibbia", exp: "Bibbia — Ecclesiaste / Qoelet (5, 9)." },
-Usa il codice con cautela.
-{ q: "«Le grandi acque non possono spegnere l'amore né i fiumi travolgerlo.»", ans: "Bibbia", exp: "Bibbia — Cantico dei Cantici (8, 7)." },
-{ q: "«Siamo tutti schiavi di qualcosa, ma l'importante è scegliere con cura le proprie catene.»", ans: "Madonna", exp: "Madonna — Riflessione sulla libertà e le scelte artistiche durante il tour 'Confessions'." },
-{ q: "«Fallace è la grazia e vana è la bellezza.»", ans: "Bibbia", exp: "Bibbia — Libro dei Proverbi (31, 30)." },
-{ q: "«Il potere è un grande afrodisiaco, e io sono una persona molto ambiziosa.»", ans: "Madonna", exp: "Madonna — Celebre intervista rilasciata durante l'era 'Truth or Dare / A letto con Madonna'." },
-{ q: "«C'è un tempo per piangere e un tempo per ridere; un tempo per fare lutto e un tempo per danzare.»", ans: "Bibbia", exp: "Bibbia — Ecclesiaste / Qoelet (3, 4)." }
-]
-}
-};
-const malissimoPool = [
-{ subcat: "storia", label: "Fatti Storici", q: "Un imperatore francese organizza una battuta di caccia per festeggiare la firma di un trattato di pace, ma viene attaccato e messo in fuga da centinaia di conigli domestici affamati liberati per errore al posto di quelli selvatici.", opts: ["Napoleone Bonaparte (1807)", "Luigi XIV", "Carlo Magno", "Napoleone III"], ans: 0, exp: "Nel 1807, per celebrare la Pace di Tilsit, Alexandre Berthier organizzò una caccia usando conigli d'allevamento che invece di scappare assalirono Napoleone." },
-{ subcat: "storia", label: "Fatti Storici", q: "Un paese dichiara guerra a un uccello incapace di volare inviando soldati armati di mitragliatrici per proteggere i raccolti di grano, ma dopo settimane di tentativi spreca quasi diecimila proiettili e si ritira sconfitto.", opts: ["Nuova Zelanda (Guerra dei Kiwi)", "Australia (Guerra degli Emù, 1932)", "Sudafrica (Guerra degli Struzzi)", "Argentina (Guerra dei Nandù)"], ans: 1, exp: "Nel novembre 1932 l'esercito australiano intervenne nel distretto di Campion contro circa 20.000 emù senza riuscire a debellarli." },
-{ subcat: "storia", label: "Fatti Storici", q: "Un navigatore genovese convince i sovrani di Spagna a finanziargli un viaggio verso ovest sbagliando completamente i calcoli sulla circonferenza della Terra e muore convinto di aver raggiunto l'Asia.", opts: ["Amerigo Vespucci", "Ferdinando Magellano", "Cristoforo Colombo", "Giovanni Caboto"], ans: 2, exp: "Cristoforo Colombo sottostimò enormemente la distanza tra Europa e Asia, approdando nei Caraibi il 12 ottobre 1492." },
-{ subcat: "storia", label: "Fatti Storici", q: "Due paesi confinanti si contendono pacificamente un isolotto disabitato nell'Artico per quasi cinquant'anni lasciando a turno una bandiera e una bottiglia di alcolici (grappa e whisky) per i rivali.", opts: ["Norvegia e Russia", "Svezia e Finlandia", "Stati Uniti e Russia", "Canada e Danimarca (Isola di Hans)"], ans: 3, exp: "La 'Guerra del Whisky' sull'Isola di Hans tra Canada e Danimarca si è conclusa pacificamente solo nel giugno 2022 dividendo l'isola a metà." },
-{ subcat: "storia", label: "Fatti Storici", q: "Un esercito assedia una città fortificata per dieci anni senza riuscire a sfondare le mura, finché non finge di ritirarsi lasciando sulla spiaggia un enorme manufatto di legno pieno di soldati nascosti all'interno.", opts: ["Guerra di Troia (Cavallo di Troia)", "Assedio di Cartagine", "Assedio di Siracusa", "Caduta di Costantinopoli"], ans: 0, exp: "Ideato da Ulisse secondo la tradizione epica, il Cavallo di Troia permise agli Achei di aprire le porte della città dall'interno." },
-{ subcat: "storia", label: "Fatti Storici", q: "Un'assemblea politica europea si conclude con alcuni delegati protestanti che lanciano tre funzionari imperiali fuori da una finestra del castello di Praga, ma i tre sopravvivono cadendo su un cumulo di letame.", opts: ["Dieta di Worms", "Seconda defenestrazione di Praga (1618)", "Pace di Vestfalia", "Concilio di Trento"], ans: 1, exp: "L'episodio del 23 maggio 1618 diede inizio alla Guerra dei Trent'anni." },
-{ subcat: "storia", label: "Fatti Storici", q: "Un architetto pisano progetta un campanile in marmo bianco su un terreno argilloso e sabbioso troppo morbido, accorgendosi già al terzo piano che la struttura sta sprofondando da un lato.", opts: ["Campanile di Giotto", "Torre degli Asinelli", "Torre di Pisa (Bonanno Pisano)", "Torre del Mangia"], ans: 2, exp: "I lavori della Torre di Pisa iniziarono nel 1173 e si interruppero al terzo anello proprio per il cedimento del terreno." },
-{ subcat: "film", label: "Film", q: "Un ragazzo adolescente ruba una chitarra da una tomba e finisce intrappolato nel mondo dei morti, dovendo ottenere il permesso dei propri parenti defunti prima dell'alba per non trasformarsi definitivamente in uno scheletro.", opts: ["Coco", "La sposa cadavere", "Il libro della vita", "Soul"], ans: 0, exp: "In 'Coco' (Pixar, 2017) Miguel entra nella Terra dell'Aldilà durante il Día de Muertos." },
-{ subcat: "film", label: "Film", q: "Un impiegato di banca condannato ingiustamente per l'omicidio della moglie trascorre diciannove anni in prigione scavando un tunnel dietro un poster e gestendo la contabilità illecita del direttore del carcere.", opts: ["Il miglio verde", "Le ali della libertà", "Fuga da Alcatraz", "Papillon"], ans: 1, exp: "Andy Dufresne in 'Le ali della libertà' (1994) fugge dal penitenziario di Shawshank dopo quasi vent'anni." },
-{ subcat: "film", label: "Film", q: "Un pupazzo di pezza con una corda sulla schiena cerca di nascondere dietro una scrivania il nuovo regalo di compleanno del proprio padroncino per gelosia, finendo per gettarlo accidentalmente fuori dalla finestra.", opts: ["Small Soldiers", "Pinocchio", "Toy Story - Il mondo dei giocattoli", "La bottega dei giocattoli"], ans: 2, exp: "Woody fa cadere Buzz Lightyear dalla finestra della camera di Andy nel primo 'Toy Story' (1995)." },
-{ subcat: "film", label: "Film", q: "Un gruppo di criminali in giacca e cravatta con nomi in codice legati ai colori si ritrova in un magazzino vuoto a cercare di capire chi di loro sia un poliziotto infiltrato dopo una rapina in gioielleria finita in sparatoria.", opts: ["Pulp Fiction", "Quei bravi ragazzi", "Heat - La sfida", "Le Iene (Reservoir Dogs)"], ans: 3, exp: "Mr. White, Mr. Orange, Mr. Blonde e Mr. Pink sono i protagonisti del debutto alla regia di Quentin Tarantino (1992)." },
-{ subcat: "film", label: "Film", q: "Un vedovo decide di eliminare decine di mafiosi russi a New York per vendicare il furto della sua Ford Mustang del 1969 e l'uccisione del cucciolo di beagle regalatogli dalla moglie defunta.", opts: ["John Wick", "Io vi troverò (Taken)", "The Equalizer", "Nobody - Io sono nessuno"], ans: 0, exp: "Nel primo 'John Wick' (2014), la cucciola Daisy era l'ultimo regalo della moglie Helen." },
-{ subcat: "film", label: "Film", q: "Una sovrana rovina la propria festa di incoronazione congelando l'intero fiordo del regno, scappa su una montagna a costruirsi un palazzo di ghiaccio e colpisce accidentalmente la sorella minore al cuore.", opts: ["Ribelle - The Brave", "Frozen - Il regno di ghiaccio", "Rapunzel", "Anastasia"], ans: 1, exp: "Elsa di Arendelle perde il controllo dei suoi poteri durante l'incoronazione in 'Frozen' (2013)." },
-{ subcat: "film", label: "Film", q: "Un contabile timido trova una maschera di legno verde in un fiume che lo trasforma in una creatura invincibile capace di rapinare una banca e ballare il mambo davanti a decine di poliziotti armati.", opts: ["Ace Ventura", "Scemo & più scemo", "The Mask - Da zero a mito", "Beetlejuice"], ans: 2, exp: "Stanley Ipkiss (Jim Carrey) indossa la maschera di Loki nel film cult del 1994." },
-{ subcat: "musica", label: "Musica", q: "Un gruppo rock britannico blocca il traffico nel centro di Londra suonando un concerto a sorpresa sul tetto della propria casa discografica finché la polizia non sale a far spegnere gli amplificatori.", opts: ["The Beatles (Rooftop Concert, 1969)", "The Rolling Stones", "Pink Floyd", "Led Zeppelin"], ans: 0, exp: "Il 30 gennaio 1969 i Beatles tennero la loro ultima esibizione dal vivo sul tetto della Apple Corps al 3 di Savile Row." },
-{ subcat: "musica", label: "Musica", q: "Un cantautore americano ottiene un successo planetario con un brano in cui racconta l'ossessione di un fan squilibrato che gli scrive lettere sempre più inquietanti fino a chiudere la propria fidanzata nel bagagliaio dell'auto.", opts: ["50 Cent", "Eminem ('Stan')", "Tupac Shakur", "Dr. Dre"], ans: 1, exp: "'Stan' (2000) di Eminem con il campionamento di Dido è diventato così celebre da far entrare il termine 'stan' nei dizionari." },
-{ subcat: "musica", label: "Musica", q: "Una band inglese registra una canzone di quasi sei minuti mescolando ballata al pianoforte, sezione operistica con decine di sovraincisioni vocali e hard rock, rifiutandosi di tagliarla nonostante i discografici la ritenessero troppo lunga per la radio.", opts: ["Led Zeppelin ('Stairway to Heaven')", "Deep Purple ('Child in Time')", "Queen ('Bohemian Rhapsody')", "Genesis ('Supper's Ready')"], ans: 2, exp: "'Bohemian Rhapsody' (1975) dei Queen dura 5 minuti e 55 secondi e divenne uno dei singoli più venduti di sempre." },
-{ subcat: "musica", label: "Musica", q: "Un gruppo pop svedese vince l'Eurovision Song Contest nel 1974 con una canzone che paragona una storia d'amore alla storica sconfitta militare di Napoleone Bonaparte del 1815.", opts: ["Roxette", "Ace of Base", "Europe", "ABBA ('Waterloo')"], ans: 3, exp: "Gli ABBA vinsero l'Eurovision del 1974 a Brighton con 'Waterloo'." },
-{ subcat: "musica", label: "Musica", q: "Un musicista britannico scrive un intero album e un brano rock ispirati direttamente al romanzo distopico 1984 di George Orwell dopo che la vedova dello scrittore gli aveva negato i diritti per farne un musical.", opts: ["David Bowie ('Diamond Dogs')", "Roger Waters (Pink Floyd)", "Sting (The Police)", "Freddie Mercury (Queen)"], ans: 0, exp: "L'album 'Diamond Dogs' (1974) di David Bowie nacque dalle ceneri del suo progetto teatrale su '1984'." },
-{ subcat: "musica", label: "Musica", q: "Un cantante statunitense pubblica un video musicale di quasi quattordici minuti diretto da un regista horror in cui si trasforma prima in un licantropo e poi in uno zombie che guida una coreografia di ballo in un cimitero.", opts: ["Prince", "Michael Jackson ('Thriller')", "George Michael", "Stevie Wonder"], ans: 1, exp: "Il videoclip di 'Thriller' (1983) fu diretto da John Landis ('Un lupo mannaro americano a Londra')." },
-{ subcat: "musica", label: "Musica", q: "Una band grunge di Seattle gira il video del proprio singolo più celebre all'interno di una palestra scolastica nebbiosa con un custode che balla con una scopa e cheerleader con il simbolo dell'anarchia sulle divise.", opts: ["Pearl Jam", "Soundgarden", "Nirvana ('Smells Like Teen Spirit')", "Alice in Chains"], ans: 2, exp: "Il video di 'Smells Like Teen Spirit' (1991) fu diretto da Samuel Bayer a Culver City, California." }
-];
-let currentGame = 'lodi';
-let malissimoSubcat = null;
-let activeMalissimoList = [];
-let index = 0;
-let score = 0;
-let answered = false;
-function switchGame(game) {
-currentGame = game;
-malissimoSubcat = null;
-index = 0;
-score = 0;
-answered = false;
-document.getElementById('tab-lodi').className = game === 'lodi' ? 'tab-btn active' : 'tab-btn';
-document.getElementById('tab-madonna').className = game === 'madonna' ? 'tab-btn active madonna' : 'tab-btn';
-document.getElementById('tab-malissimo').className = game === 'malissimo' ? 'tab-btn active malissimo' : 'tab-btn';
-render();
-}
-function startMalissimo(subcat) {
-malissimoSubcat = subcat;
-activeMalissimoList = subcat === 'tutti'
-? [...malissimoPool]
-: malissimoPool.filter(item => item.subcat === subcat);
-index = 0;
-score = 0;
-answered = false;
-render();
-}
-function render() {
-const container = document.getElementById('game-container');
-if (currentGame === 'malissimo' && !malissimoSubcat) {
-container.innerHTML = `
+          { q: "«Le grandi acque non possono spegnere l'amore né i fiumi travolgerlo.»", ans: "Bibbia", exp: "Bibbia — Cantico dei Cantici (8, 7)." },
+          { q: "«Siamo tutti schiavi di qualcosa, ma l'importante è scegliere con cura le proprie catene.»", ans: "Madonna", exp: "Madonna — Riflessione sulla libertà e le scelte artistiche durante il tour 'Confessions'." },
+          { q: "«Fallace è la grazia e vana è la bellezza.»", ans: "Bibbia", exp: "Bibbia — Libro dei Proverbi (31, 30)." },
+          { q: "«Il potere è un grande afrodisiaco, e io sono una persona molto ambiziosa.»", ans: "Madonna", exp: "Madonna — Celebre intervista rilasciata durante l'era 'Truth or Dare / A letto con Madonna'." },
+          { q: "«C'è un tempo per piangere e un tempo per ridere; un tempo per fare lutto e un tempo per danzare.»", ans: "Bibbia", exp: "Bibbia — Ecclesiaste / Qoelet (3, 4)." }
+        ]
+      }
+    };
 
-🎬 Descritti Malissimo
-Trame e fatti 100% veri, raccontati nel peggior modo possibile. Scegli una categoria:
-🏛️ Fatti Storici (7)
-🎥 Film (7)
-🎵 Musica (7)
+    const malissimoPool = [
+      { subcat: "storia", label: "Fatti Storici", q: "Un imperatore francese organizza una battuta di caccia per festeggiare la firma di un trattato di pace, ma viene attaccato e messo in fuga da centinaia di conigli domestici affamati liberati per errore al posto di quelli selvatici.", opts: ["Napoleone Bonaparte (1807)", "Luigi XIV", "Carlo Magno", "Napoleone III"], ans: 0, exp: "Nel 1807, per celebrare la Pace di Tilsit, Alexandre Berthier organizzò una caccia usando conigli d'allevamento che invece di scappare assalirono Napoleone." },
+      { subcat: "storia", label: "Fatti Storici", q: "Un paese dichiara guerra a un uccello incapace di volare inviando soldati armati di mitragliatrici per proteggere i raccolti di grano, ma dopo settimane di tentativi spreca quasi diecimila proiettili e si ritira sconfitto.", opts: ["Nuova Zelanda (Guerra dei Kiwi)", "Australia (Guerra degli Emù, 1932)", "Sudafrica (Guerra degli Struzzi)", "Argentina (Guerra dei Nandù)"], ans: 1, exp: "Nel novembre 1932 l'esercito australiano intervenne nel distretto di Campion contro circa 20.000 emù senza riuscire a debellarli." },
+      { subcat: "storia", label: "Fatti Storici", q: "Un navigatore genovese convince i sovrani di Spagna a finanziargli un viaggio verso ovest sbagliando completamente i calcoli sulla circonferenza della Terra e muore convinto di aver raggiunto l'Asia.", opts: ["Amerigo Vespucci", "Ferdinando Magellano", "Cristoforo Colombo", "Giovanni Caboto"], ans: 2, exp: "Cristoforo Colombo sottostimò enormemente la distanza tra Europa e Asia, approdando nei Caraibi il 12 ottobre 1492." },
+      { subcat: "storia", label: "Fatti Storici", q: "Due paesi confinanti si contendono pacificamente un isolotto disabitato nell'Artico per quasi cinquant'anni lasciando a turno una bandiera e una bottiglia di alcolici (grappa e whisky) per i rivali.", opts: ["Norvegia e Russia", "Svezia e Finlandia", "Stati Uniti e Russia", "Canada e Danimarca (Isola di Hans)"], ans: 3, exp: "La 'Guerra del Whisky' sull'Isola di Hans tra Canada e Danimarca si è conclusa pacificamente solo nel giugno 2022 dividendo l'isola a metà." },
+      { subcat: "storia", label: "Fatti Storici", q: "Un esercito assedia una città fortificata per dieci anni senza riuscire a sfondare le mura, finché non finge di ritirarsi lasciando sulla spiaggia un enorme manufatto di legno pieno di soldati nascosti all'interno.", opts: ["Guerra di Troia (Cavallo di Troia)", "Assedio di Cartagine", "Assedio di Siracusa", "Caduta di Costantinopoli"], ans: 0, exp: "Ideato da Ulisse secondo la tradizione epica, il Cavallo di Troia permise agli Achei di aprire le porte della città dall'interno." },
+      { subcat: "storia", label: "Fatti Storici", q: "Un'assemblea politica europea si conclude con alcuni delegati protestanti che lanciano tre funzionari imperiali fuori da una finestra del castello di Praga, ma i tre sopravvivono cadendo su un cumulo di letame.", opts: ["Dieta di Worms", "Seconda defenestrazione di Praga (1618)", "Pace di Vestfalia", "Concilio di Trento"], ans: 1, exp: "L'episodio del 23 maggio 1618 diede inizio alla Guerra dei Trent'anni." },
+      { subcat: "storia", label: "Fatti Storici", q: "Un architetto pisano progetta un campanile in marmo bianco su un terreno argilloso e sabbioso troppo morbido, accorgendosi già al terzo piano che la struttura sta sprofondando da un lato.", opts: ["Campanile di Giotto", "Torre degli Asinelli", "Torre di Pisa (Bonanno Pisano)", "Torre del Mangia"], ans: 2, exp: "I lavori della Torre di Pisa iniziarono nel 1173 e si interruppero al terzo anello proprio per il cedimento del terreno." },
+      { subcat: "film", label: "Film", q: "Un ragazzo adolescente ruba una chitarra da una tomba e finisce intrappolato nel mondo dei morti, dovendo ottenere il permesso dei propri parenti defunti prima dell'alba per non trasformarsi definitivamente in uno scheletro.", opts: ["Coco", "La sposa cadavere", "Il libro della vita", "Soul"], ans: 0, exp: "In 'Coco' (Pixar, 2017) Miguel entra nella Terra dell'Aldilà durante il Día de Muertos." },
+      { subcat: "film", label: "Film", q: "Un impiegato di banca condannato ingiustamente per l'omicidio della moglie trascorre diciannove anni in prigione scavando un tunnel dietro un poster e gestendo la contabilità illecita del direttore del carcere.", opts: ["Il miglio verde", "Le ali della libertà", "Fuga da Alcatraz", "Papillon"], ans: 1, exp: "Andy Dufresne in 'Le ali della libertà' (1994) fugge dal penitenziario di Shawshank dopo quasi vent'anni." },
+      { subcat: "film", label: "Film", q: "Un pupazzo di pezza con una corda sulla schiena cerca di nascondere dietro una scrivania il nuovo regalo di compleanno del proprio padroncino per gelosia, finendo per gettarlo accidentalmente fuori dalla finestra.", opts: ["Small Soldiers", "Pinocchio", "Toy Story - Il mondo dei giocattoli", "La bottega dei giocattoli"], ans: 2, exp: "Woody fa cadere Buzz Lightyear dalla finestra della camera di Andy nel primo 'Toy Story' (1995)." },
+      { subcat: "film", label: "Film", q: "Un gruppo di criminali in giacca e cravatta con nomi in codice legati ai colori si ritrova in un magazzino vuoto a cercare di capire chi di loro sia un poliziotto infiltrato dopo una rapina in gioielleria finita in sparatoria.", opts: ["Pulp Fiction", "Quei bravi ragazzi", "Heat - La sfida", "Le Iene (Reservoir Dogs)"], ans: 3, exp: "Mr. White, Mr. Orange, Mr. Blonde e Mr. Pink sono i protagonisti del debutto alla regia di Quentin Tarantino (1992)." },
+      { subcat: "film", label: "Film", q: "Un vedovo decide di eliminare decine di mafiosi russi a New York per vendicare il furto della sua Ford Mustang del 1969 e l'uccisione del cucciolo di beagle regalatogli dalla moglie defunta.", opts: ["John Wick", "Io vi troverò (Taken)", "The Equalizer", "Nobody - Io sono nessuno"], ans: 0, exp: "Nel primo 'John Wick' (2014), la cucciola Daisy era l'ultimo regalo della moglie Helen." },
+      { subcat: "film", label: "Film", q: "Una sovrana rovina la propria festa di incoronazione congelando l'intero fiordo del regno, scappa su una montagna a costruirsi un palazzo di ghiaccio e colpisce accidentalmente la sorella minore al cuore.", opts: ["Ribelle - The Brave", "Frozen - Il regno di ghiaccio", "Rapunzel", "Anastasia"], ans: 1, exp: "Elsa di Arendelle perde il controllo dei suoi poteri durante l'incoronazione in 'Frozen' (2013)." },
+      { subcat: "film", label: "Film", q: "Un contabile timido trova una maschera di legno verde in un fiume che lo trasforma in una creatura invincibile capace di rapinare una banca e ballare il mambo davanti a decine di poliziotti armati.", opts: ["Ace Ventura", "Scemo & più scemo", "The Mask - Da zero a mito", "Beetlejuice"], ans: 2, exp: "Stanley Ipkiss (Jim Carrey) indossa la maschera di Loki nel film cult del 1994." },
+      { subcat: "musica", label: "Musica", q: "Un gruppo rock britannico blocca il traffico nel centro di Londra suonando un concerto a sorpresa sul tetto della propria casa discografica finché la polizia non sale a far spegnere gli amplificatori.", opts: ["The Beatles (Rooftop Concert, 1969)", "The Rolling Stones", "Pink Floyd", "Led Zeppelin"], ans: 0, exp: "Il 30 gennaio 1969 i Beatles tennero la loro ultima esibizione dal vivo sul tetto della Apple Corps al 3 di Savile Row." },
+      { subcat: "musica", label: "Musica", q: "Un cantautore americano ottiene un successo planetario con un brano in cui racconta l'ossessione di un fan squilibrato che gli scrive lettere sempre più inquietanti fino a chiudere la propria fidanzata nel bagagliaio dell'auto.", opts: ["50 Cent", "Eminem ('Stan')", "Tupac Shakur", "Dr. Dre"], ans: 1, exp: "'Stan' (2000) di Eminem con il campionamento di Dido è diventato così celebre da far entrare il termine 'stan' nei dizionari." },
+      { subcat: "musica", label: "Musica", q: "Una band inglese registra una canzone di quasi sei minuti mescolando ballata al pianoforte, sezione operistica con decine di sovraincisioni vocali e hard rock, rifiutandosi di tagliarla nonostante i discografici la ritenessero troppo lunga per la radio.", opts: ["Led Zeppelin ('Stairway to Heaven')", "Deep Purple ('Child in Time')", "Queen ('Bohemian Rhapsody')", "Genesis ('Supper's Ready')"], ans: 2, exp: "'Bohemian Rhapsody' (1975) dei Queen dura 5 minuti e 55 secondi e divenne uno dei singoli più venduti di sempre." },
+      { subcat: "musica", label: "Musica", q: "Un gruppo pop svedese vince l'Eurovision Song Contest nel 1974 con una canzone che paragona una storia d'amore alla storica sconfitta militare di Napoleone Bonaparte del 1815.", opts: ["Roxette", "Ace of Base", "Europe", "ABBA ('Waterloo')"], ans: 3, exp: "Gli ABBA vinsero l'Eurovision del 1974 a Brighton con 'Waterloo'." },
+      { subcat: "musica", label: "Musica", q: "Un musicista britannico scrive un intero album e un brano rock ispirati direttamente al romanzo distopico 1984 di George Orwell dopo che la vedova dello scrittore gli aveva negato i diritti per farne un musical.", opts: ["David Bowie ('Diamond Dogs')", "Roger Waters (Pink Floyd)", "Sting (The Police)", "Freddie Mercury (Queen)"], ans: 0, exp: "L'album 'Diamond Dogs' (1974) di David Bowie nacque dalle ceneri del suo progetto teatrale su '1984'." },
+      { subcat: "musica", label: "Musica", q: "Un cantante statunitense pubblica un video musicale di quasi quattordici minuti diretto da un regista horror in cui si trasforma prima in un licantropo e poi in uno zombie che guida una coreografia di ballo in un cimitero.", opts: ["Prince", "Michael Jackson ('Thriller')", "George Michael", "Stevie Wonder"], ans: 1, exp: "Il videoclip di 'Thriller' (1983) fu diretto da John Landis ('Un lupo mannaro americano a Londra')." },
+      { subcat: "musica", label: "Musica", q: "Una band grunge di Seattle gira il video del proprio singolo più celebre all'interno di una palestra scolastica nebbiosa con un custode che balla con una scopa e cheerleader con il simbolo dell'anarchia sulle divise.", opts: ["Pearl Jam", "Soundgarden", "Nirvana ('Smells Like Teen Spirit')", "Alice in Chains"], ans: 2, exp: "Il video di 'Smells Like Teen Spirit' (1991) fu diretto da Samuel Bayer a Culver City, California." }
+    ];
 
-🔥 Modalità Maratona (Tutte e 21)
+    let currentGame = 'lodi';
+    let malissimoSubcat = null;
+    let activeMalissimoList = [];
+    let index = 0;
+    let score = 0;
+    let answered = false;
 
-`;
-return;
-}
-const questions = currentGame === 'malissimo' ? activeMalissimoList : gamesData[currentGame].questions;
-if (index >= questions.length) {
-const pct = Math.round((score / questions.length) * 100);
-const btnAction = currentGame === 'malissimo' ? "switchGame('malissimo')" : "switchGame('" + currentGame + "')";
-const btnLabel = currentGame === 'malissimo' ? "Scegli un’altra categoria" : "Gioca di nuovo";
-container.innerHTML = `
+    function switchGame(game) {
+      currentGame = game;
+      malissimoSubcat = null;
+      index = 0;
+      score = 0;
+      answered = false;
 
-Partita completata! 🎉
-${score} / ${questions.length}
-${pct >= 80 ? 'Risultato eccellente!' : pct >= 50 ? 'Buon risultato, te la sei cavata bene!' : 'Puoi fare ancora meglio, riprova!'}
-${btnLabel}
+      document.getElementById('tab-lodi').className = game === 'lodi' ? 'tab-btn active' : 'tab-btn';
+      document.getElementById('tab-madonna').className = game === 'madonna' ? 'tab-btn active madonna' : 'tab-btn';
+      document.getElementById('tab-malissimo').className = game === 'malissimo' ? 'tab-btn active malissimo' : 'tab-btn';
 
-`;
-return;
-}
-const item = questions[index];
-let html = <div class="progress-bar"><span>Domanda ${index + 1} di ${questions.length}</span><span>Punteggio: ${score}</span></div>;
-if (currentGame === 'malissimo') {
-html += <span class="badge">${item.label}</span>;
-}
-if (currentGame === 'lodi' || currentGame === 'malissimo') {
-html += <div class="question-text">${item.q}</div><div class="options">;
-item.opts.forEach((opt, i) => {
-html += <button class="opt-btn" id="opt-${i}" onclick="checkQuiz(${i})">${opt}</button>;
-});
-html += </div>;
-} else {
-html += <div class="quote-text">${item.q}</div><div class="options two-cols">;
-html += <button class="opt-btn" id="opt-Madonna" onclick="checkQuote('Madonna')">🎤 Madonna</button>;
-html += <button class="opt-btn" id="opt-Bibbia" onclick="checkQuote('Bibbia')">📖 Bibbia</button>;
-html += </div>;
-}
-html += <div class="feedback" id="feedback"></div>;
-html += <button class="next-btn" id="next-btn" style="display:none;" onclick="nextQuestion()">Prossima domanda →</button>;
-container.innerHTML = html;
-}
-function checkQuiz(choice) {
-if (answered) return;
-answered = true;
-const questions = currentGame === 'malissimo' ? activeMalissimoList : gamesData.lodi.questions;
-const item = questions[index];
-const isCorrect = choice === item.ans;
-if (isCorrect) score++;
-item.opts.forEach((_, i) => {
-const btn = document.getElementById(opt-${i});
-btn.disabled = true;
-if (i === item.ans) btn.classList.add('correct');
-else if (i === choice) btn.classList.add('wrong');
-});
-showFeedback(isCorrect, item.exp);
-}
-function checkQuote(choice) {
-if (answered) return;
-answered = true;
-const item = gamesData.madonna.questions[index];
-const isCorrect = choice === item.ans;
-if (isCorrect) score++;
-['Madonna', 'Bibbia'].forEach(opt => {
-const btn = document.getElementById(opt-${opt});
-btn.disabled = true;
-if (opt === item.ans) btn.classList.add('correct');
-else if (opt === choice) btn.classList.add('wrong');
-});
-showFeedback(isCorrect, item.exp);
-}
-function showFeedback(isCorrect, text) {
-const fb = document.getElementById('feedback');
-fb.className = feedback show ${isCorrect ? 'ok' : 'ko'};
-fb.innerHTML = <strong>${isCorrect ? 'Esatto!' : 'Sbagliato!'}</strong> ${text};
-document.getElementById('next-btn').style.display = 'block';
-}
-function nextQuestion() {
-index++;
-answered = false;
-render();
-}
-render();
+      render();
+    }
+
+    function startMalissimo(subcat) {
+      malissimoSubcat = subcat;
+      activeMalissimoList = subcat === 'tutti'
+        ? malissimoPool.slice()
+        : malissimoPool.filter(function(item) { return item.subcat === subcat; });
+      index = 0;
+      score = 0;
+      answered = false;
+      render();
+    }
+
+    function render() {
+      const container = document.getElementById('game-container');
+
+      if (currentGame === 'malissimo' && !malissimoSubcat) {
+        container.innerHTML =
+          '<h2 style="margin-bottom:8px;">🎬 Descritti Malissimo</h2>' +
+          '<p style="color:var(--muted);font-size:0.95rem;">Trame e fatti 100% veri, raccontati nel peggior modo possibile. Scegli una categoria:</p>' +
+          '<div class="subcat-grid">' +
+            '<button class="subcat-btn" onclick="startMalissimo(\'storia\')">🏛️ Fatti Storici (7)</button>' +
+            '<button class="subcat-btn" onclick="startMalissimo(\'film\')">🎥 Film (7)</button>' +
+            '<button class="subcat-btn" onclick="startMalissimo(\'musica\')">🎵 Musica (7)</button>' +
+          '</div>' +
+          '<button class="subcat-btn all" onclick="startMalissimo(\'tutti\')">🔥 Modalità Maratona (Tutte e 21)</button>';
+        return;
+      }
+
+      const questions = currentGame === 'malissimo' ? activeMalissimoList : gamesData[currentGame].questions;
+
+      if (index >= questions.length) {
+        const pct = Math.round((score / questions.length) * 100);
+        const msg = pct >= 80 ? 'Risultato eccellente!' : (pct >= 50 ? 'Buon risultato, te la sei cavata bene!' : 'Puoi fare ancora meglio, riprova!');
+        const btnLabel = currentGame === 'malissimo' ? 'Scegli un’altra categoria' : 'Gioca di nuovo';
+
+        container.innerHTML =
+          '<div class="summary">' +
+            '<h2>Partita completata! 🎉</h2>' +
+            '<div class="score-big">' + score + ' / ' + questions.length + '</div>' +
+            '<p style="color:var(--muted);margin-bottom:10px;">' + msg + '</p>' +
+            '<button class="restart-btn" onclick="switchGame(\'' + currentGame + '\')">' + btnLabel + '</button>' +
+          '</div>';
+        return;
+      }
+
+      const item = questions[index];
+      let html = '<div class="progress-bar"><span>Domanda ' + (index + 1) + ' di ' + questions.length + '</span><span>Punteggio: ' + score + '</span></div>';
+
+      if (currentGame === 'malissimo') {
+        html += '<span class="badge">' + item.label + '</span>';
+      }
+
+      if (currentGame === 'lodi' || currentGame === 'malissimo') {
+        html += '<div class="question-text">' + item.q + '</div><div class="options">';
+        item.opts.forEach(function(opt, i) {
+          html += '<button class="opt-btn" id="opt-' + i + '" onclick="checkQuiz(' + i + ')">' + opt + '</button>';
+        });
+        html += '</div>';
+      } else {
+        html += '<div class="quote-text">' + item.q + '</div><div class="options two-cols">';
+        html += '<button class="opt-btn" id="opt-Madonna" onclick="checkQuote(\'Madonna\')">🎤 Madonna</button>';
+        html += '<button class="opt-btn" id="opt-Bibbia" onclick="checkQuote(\'Bibbia\')">📖 Bibbia</button>';
+        html += '</div>';
+      }
+
+      html += '<div class="feedback" id="feedback"></div>';
+      html += '<button class="next-btn" id="next-btn" style="display:none;" onclick="nextQuestion()">Prossima domanda →</button>';
+
+      container.innerHTML = html;
+    }
+
+    function checkQuiz(choice) {
+      if (answered) return;
+      answered = true;
+
+      const questions = currentGame === 'malissimo' ? activeMalissimoList : gamesData.lodi.questions;
+      const item = questions[index];
+      const isCorrect = choice === item.ans;
+      if (isCorrect) score++;
+
+      item.opts.forEach(function(_, i) {
+        const btn = document.getElementById('opt-' + i);
+        btn.disabled = true;
+        if (i === item.ans) btn.classList.add('correct');
+        else if (i === choice) btn.classList.add('wrong');
+      });
+
+      showFeedback(isCorrect, item.exp);
+    }
+
+    function checkQuote(choice) {
+      if (answered) return;
+      answered = true;
+
+      const item = gamesData.madonna.questions[index];
+      const isCorrect = choice === item.ans;
+      if (isCorrect) score++;
+
+      ['Madonna', 'Bibbia'].forEach(function(opt) {
+        const btn = document.getElementById('opt-' + opt);
+        btn.disabled = true;
+        if (opt === item.ans) btn.classList.add('correct');
+        else if (opt === choice) btn.classList.add('wrong');
+      });
+
+      showFeedback(isCorrect, item.exp);
+    }
+
+    function showFeedback(isCorrect, text) {
+      const fb = document.getElementById('feedback');
+      fb.className = 'feedback show ' + (isCorrect ? 'ok' : 'ko');
+      fb.innerHTML = '<strong>' + (isCorrect ? 'Esatto!' : 'Sbagliato!') + '</strong> ' + text;
+      document.getElementById('next-btn').style.display = 'block';
+    }
+
+    function nextQuestion() {
+      index++;
+      answered = false;
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
+
