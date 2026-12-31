@@ -194,3 +194,140 @@
           {
             q: "«Le grandi acque non possono spegnere l'amore né i fiumi travolgerlo.»",
             ans: "Bibbia",
+                        exp: "Bibbia — Cantico dei Cantici (8, 7)."
+          },
+          {
+            q: "«Siamo tutti schiavi di qualcosa, ma l'importante è scegliere con cura le proprie catene.»",
+            ans: "Madonna",
+            exp: "Madonna — Riflessione sulla libertà e le scelte artistiche durante il tour 'Confessions'."
+          },
+          {
+            q: "«Fallace è la grazia e vana è la bellezza.»",
+            ans: "Bibbia",
+            exp: "Bibbia — Libro dei Proverbi (31, 30)."
+          },
+          {
+            q: "«Il potere è un grande afrodisiaco, e io sono una persona molto ambiziosa.»",
+            ans: "Madonna",
+            exp: "Madonna — Celebre intervista rilasciata durante l'era 'Truth or Dare / A letto con Madonna'."
+          },
+          {
+            q: "«C'è un tempo per piangere e un tempo per ridere; un tempo per fare lutto e un tempo per danzare.»",
+            ans: "Bibbia",
+            exp: "Bibbia — Ecclesiaste / Qoelet (3, 4)."
+          }
+        ]
+      }
+    };
+
+    let currentGame = 'lodi';
+    let index = 0;
+    let score = 0;
+    let answered = false;
+
+    function switchGame(game) {
+      currentGame = game;
+      index = 0;
+      score = 0;
+      answered = false;
+      document.getElementById('tab-lodi').className = game === 'lodi' ? 'tab-btn active' : 'tab-btn';
+      document.getElementById('tab-madonna').className = game === 'madonna' ? 'tab-btn active madonna' : 'tab-btn';
+      render();
+    }
+
+    function render() {
+      const container = document.getElementById('game-container');
+      const data = gamesData[currentGame];
+
+      if (index >= data.questions.length) {
+        container.innerHTML = `
+          <div class="summary">
+            <h2>Partita completata! 🎉</h2>
+            <div class="score-big">${score} / ${data.questions.length}</div>
+            <p style="color: var(--muted); margin-bottom: 20px;">
+              ${score >= 8 ? 'Risultato eccellente!' : score >= 5 ? 'Buon risultato, te la sei cavata bene!' : 'Puoi fare ancora meglio, riprova!'}
+            </p>
+            <button class="restart-btn" onclick="switchGame('${currentGame}')">Gioca di nuovo</button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = data.questions[index];
+      let html = `
+        <div class="progress-bar">
+          <span>Domanda ${index + 1} di ${data.questions.length}</span>
+          <span>Punteggio: ${score}</span>
+        </div>
+      `;
+
+      if (data.type === 'quiz') {
+        html += `<div class="question-text">${item.q}</div><div class="options">`;
+        item.opts.forEach((opt, i) => {
+          html += `<button class="opt-btn" id="opt-${i}" onclick="checkQuiz(${i})">${opt}</button>`;
+        });
+        html += `</div>`;
+      } else {
+        html += `<div class="quote-text">${item.q}</div><div class="options two-cols">`;
+        html += `<button class="opt-btn" id="opt-Madonna" onclick="checkQuote('Madonna')">🎤 Madonna</button>`;
+        html += `<button class="opt-btn" id="opt-Bibbia" onclick="checkQuote('Bibbia')">📖 Bibbia</button>`;
+        html += `</div>`;
+      }
+
+      html += `<div class="feedback" id="feedback"></div>`;
+      html += `<button class="next-btn" id="next-btn" style="display:none;" onclick="nextQuestion()">Prossima domanda →</button>`;
+      container.innerHTML = html;
+    }
+
+    function checkQuiz(choice) {
+      if (answered) return;
+      answered = true;
+      const item = gamesData.lodi.questions[index];
+      const isCorrect = choice === item.ans;
+      if (isCorrect) score++;
+
+      item.opts.forEach((_, i) => {
+        const btn = document.getElementById(`opt-${i}`);
+        btn.disabled = true;
+        if (i === item.ans) btn.classList.add('correct');
+        else if (i === choice) btn.classList.add('wrong');
+      });
+
+      showFeedback(isCorrect, item.exp);
+    }
+
+    function checkQuote(choice) {
+      if (answered) return;
+      answered = true;
+      const item = gamesData.madonna.questions[index];
+      const isCorrect = choice === item.ans;
+      if (isCorrect) score++;
+
+      ['Madonna', 'Bibbia'].forEach(opt => {
+        const btn = document.getElementById(`opt-${opt}`);
+        btn.disabled = true;
+        if (opt === item.ans) btn.classList.add('correct');
+        else if (opt === choice) btn.classList.add('wrong');
+      });
+
+      showFeedback(isCorrect, item.exp);
+    }
+
+    function showFeedback(isCorrect, text) {
+      const fb = document.getElementById('feedback');
+      fb.className = `feedback show ${isCorrect ? 'ok' : 'ko'}`;
+      fb.innerHTML = `<strong>${isCorrect ? 'Esatto!' : 'Sbagliato!'}</strong> ${text}`;
+      document.getElementById('next-btn').style.display = 'block';
+    }
+
+    function nextQuestion() {
+      index++;
+      answered = false;
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
+
