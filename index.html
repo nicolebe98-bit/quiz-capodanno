@@ -42,7 +42,7 @@
       box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid var(--border);
     }
 
-    .subcat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .subcat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 20px 0 14px; }
     .subcat-btn {
       padding: 14px; background: var(--accent); color: #fff; border: none; border-radius: 12px;
       font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: background 0.2s;
@@ -190,6 +190,7 @@ function render() {
 const container = document.getElementById('game-container');
 if (currentGame === 'malissimo' && !malissimoSubcat) {
 container.innerHTML = `
+
 🎬 Descritti Malissimo
 Trame e fatti 100% veri, raccontati nel peggior modo possibile. Scegli una categoria:
 🏛️ Fatti Storici (7)
@@ -197,6 +198,7 @@ Trame e fatti 100% veri, raccontati nel peggior modo possibile. Scegli una categ
 🎵 Musica (7)
 
 🔥 Modalità Maratona (Tutte e 21)
+
 `;
 return;
 }
