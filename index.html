@@ -325,6 +325,316 @@
       answered = false;
       render();
     }
+    <!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sfide & Quiz: Descritti Malissimo</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --secondary: #7c3aed;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 680px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      width: 100%;
+    }
+
+    .btn-secondary:hover {
+      filter: brightness(0.92);
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      line-height: 1.55;
+      margin-bottom: 22px;
+      font-weight: 500;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--card);
+      color: var(--text);
+      border: 2px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: #7f1d1d;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-ghost:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .result-box {
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    .score-big {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- SCHERMATA INIZIALE -->
+    <div id="start-screen">
+      <h1>Sfide & Quiz: Descritti Malissimo</h1>
+      <p class="subtitle">Trame e fatti 100% veri, raccontati nel peggior modo possibile. Scegli una categoria:</p>
+
+      <div class="category-grid">
+        <button class="btn" onclick="startQuiz('storia')">Fatti Storici (7)</button>
+        <button class="btn" onclick="startQuiz('film')">Film (7)</button>
+        <button class="btn" onclick="startQuiz('musica')">Musica (7)</button>
+      </div>
+      <button class="btn btn-secondary" onclick="startQuiz('tutti')">Modalità Maratona (Tutte e 21)</button>
+    </div>
+
+    <!-- SCHERMATA QUIZ -->
+    <div id="quiz-screen" class="hidden">
+      <div class="header-bar">
+        <span id="category-badge" class="badge">Categoria</span>
+        <span id="progress-text">Domanda 1 / 7</span>
+        <span id="score-text">Punti: 0</span>
+      </div>
+
+      <div id="question-text" class="question-text"></div>
+      <div id="options-list" class="options-list"></div>
+
+      <div class="footer-actions">
+        <button class="btn-ghost" onclick="goHome()">Cambia categoria</button>
+        <button id="next-btn" class="btn hidden" onclick="nextQuestion()">Prossima domanda &rarr;</button>
+      </div>
+    </div>
+
+    <!-- SCHERMATA RISULTATI -->
+    <div id="result-screen" class="hidden result-box">
+      <h1>Quiz completato!</h1>
+      <p class="subtitle" id="result-category-label"></p>
+      <div class="score-big" id="final-score">0 / 7</div>
+      <p class="subtitle" id="result-message"></p>
+      <button class="btn" onclick="goHome()">Torna al menu principale</button>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      // FATTI STORICI (7)
+      {
+        category: "storia",
+        categoryLabel: "Fatti Storici",
+        question: "Un imperatore francese organizza una battuta di caccia per festeggiare la firma di un trattato di pace, ma viene attaccato e messo in fuga da centinaia di conigli domestici affamati liberati per errore al posto di quelli selvatici.",
+        correct: "Napoleone Bonaparte (1807)",
+        options: ["Napoleone Bonaparte (1807)", "Luigi XIV", "Carlo Magno", "Napoleone III"]
+      },
+      {
+        category: "storia",
+        categoryLabel: "Fatti Storici",
+        question: "Un paese dichiara guerra a un uccello incapace di volare inviando soldati armati di mitragliatrici per proteggere i raccolti di grano, ma dopo settimane di tentativi spreca quasi diecimila proiettili e si ritira sconfitto.",
+        correct: "Australia (Guerra degli Emù, 1932)",
+        options: ["Australia (Guerra degli Emù, 1932)", "Nuova Zelanda (Guerra dei Kiwi)", "Sudafrica (Guerra degli Struzzi)", "Argentina (Guerra dei Nandù)"]
+      },
+      {
+        category: "storia",
+        categoryLabel: "Fatti Storici",
+        question: "Un navigatore genovese convince i sovrani di Spagna a finanziargli un viaggio verso ovest sbagliando completamente i calcoli sulla circonferenza della Terra e muore convinto di aver raggiunto l'Asia.",
+        correct: "Cristoforo Colombo",
+        options: ["Cristoforo Colombo", "Amerigo Vespucci", "Ferdinando Magellano", "Giovanni Caboto"]
+      },
+      {
+        category: "storia",
+        categoryLabel: "Fatti Storici",
+        question: "Due paesi confinanti si contendono pacificamente un isolotto disabitato nell'Artico per quasi cinquant'anni lasciando a turno una bandiera e una bottiglia di alcolici (grappa e whisky) per i rivali.",
+        correct: "Canada e Danimarca (Isola di Hans)",
+        options: ["Canada e Danimarca (Isola di Hans)", "Norvegia e Russia", "Svezia e Finlandia", "Stati Uniti e Russia"]
+      },
+      {
+        category: "storia",
+        categoryLabel: "Fatti Storici",
+        question: "Un esercito assedia una città fortificata per dieci anni senza riuscire a sfondare le mura, finché non finge di ritirarsi lasciando sulla spiaggia un enorme manufatto di legno pieno di soldati nascosti all'interno.",
+        correct: "Guerra di Troia (Cavallo di Troia)",
+        options: ["Guerra di Troia (Cavallo di Troia)", "Assedio di Cartagine", "Assedio di Siracusa", "Caduta di Costantinopoli"]
+      },
+      {
+        category: "storia",
+        categoryLabel: "Fatti Storici",
+        question: "Un'assemblea politica europea si conclude con alcuni delegati protestanti che lanciano tre funzionari imperiali fuori da una finestra del castello di Praga, ma i tre sopravvivono cadendo su un cumulo di letame.",
+        correct: "Seconda defenestrazione di Praga (1618)",
+        options: ["Seconda defenestrazione di Praga (1618)", "Dieta di Worms", "Pace di Vestfalia", "Concilio di Trento"]
+      },
+      {
+        category: "storia",
+        categoryLabel: "Fatti Storici",
+        question: "Un architetto pisano progetta un campanile in marmo bianco su un terreno argilloso e sabbioso troppo morbido, accorgendosi già al terzo piano che la struttura sta sprofondando da un lato.",
+        correct: "Torre di Pisa (Bonanno Pisano)",
+        options: ["Torre di Pisa (Bonanno Pisano)", "Campanile di Giotto", "Torre degli Asinelli", "Torre del Mangia"]
+      },
+
+      // FILM (7)
+      {
+        category: "film",
+        categoryLabel: "Film",
+        question: "Un ragazzo adolescente ruba una chitarra da una tomba e finisce intrappolato nel mondo dei morti, dovendo ottenere il permesso dei propri parenti defunti prima dell'alba per non trasformarsi definitivamente in uno scheletro.",
+        correct: "Coco",
+        options: ["Coco", "La sposa cadavere", "Il libro della vita", "Soul"]
+      },
+      {
+        category: "film",
+        categoryLabel: "Film",
+
 
     render();
   </script>
