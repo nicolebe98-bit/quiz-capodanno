@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sfide & Quiz: Lodigiano vs Madonna o Bibbia</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --secondary: #7c3aed;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 24px 16px; }
+    
+    header { text-align: center; max-width: 680px; margin-bottom: 24px; }
+    header h1 { font-size: 1.8rem; margin-bottom: 8px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+
+    .tabs { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; justify-content: center; }
+    .tab-btn {
+      padding: 12px 20px; border: 2px solid var(--border); background: var(--card);
+      border-radius: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-size: 0.95rem;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-btn.active.madonna { background: var(--secondary); border-color: var(--secondary); }
+
+    .card {
+      background: var(--card); border-radius: 16px; padding: 28px; width: 100%; max-width: 680px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid var(--border);
+    }
+
+    .progress-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+    .question-text { font-size: 1.2rem; font-weight: 600; line-height: 1.5; margin-bottom: 20px; }
+    .quote-text { font-size: 1.25rem; font-style: italic; line-height: 1.6; margin-bottom: 24px; padding: 16px; background: #f8fafc; border-left: 4px solid var(--secondary); border-radius: 8px; }
+
+    .options { display: flex; flex-direction: column; gap: 12px; }
+    .options.two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    
+    .opt-btn {
+      padding: 14px 18px; text-align: left; background: #fff; border: 2px solid var(--border);
+      border-radius: 12px; font-size: 1rem; cursor: pointer; transition: all 0.15s; font-weight: 500;
+    }
+    .options.two-cols .opt-btn { text-align: center; font-size: 1.1rem; font-weight: 700; padding: 18px; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+    .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .opt-btn.wrong { background: var(--error-bg); border-color: var(--error); color: var(--error); }
+    .opt-btn:disabled { cursor: default; }
+
+    .feedback { margin-top: 20px; padding: 16px; border-radius: 12px; font-size: 0.95rem; line-height: 1.5; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--success-bg); color: #14532d; border: 1px solid #bbf7d0; }
+    .feedback.ko { background: var(--error-bg); color: #7f1d1d; border: 1px solid #fecaca; }
+
+    .next-btn, .restart-btn {
+      margin-top: 20px; width: 100%; padding: 14px; background: var(--primary); color: #fff;
+      border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .next-btn:hover, .restart-btn:hover { background: var(--primary-hover); }
+
+    .summary { text-align: center; }
+    .score-big { font-size: 3rem; font-weight: 800; color: var(--primary); margin: 16px 0; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎮 Mini Giochi & Quiz</h1>
+    <p>Scegli la sfida e metti alla prova le tue conoscenze</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-lodi" onclick="switchGame('lodi')">🏰 Quiz sul Lodigiano</button>
+    <button class="tab-btn" id="tab-madonna" onclick="switchGame('madonna')">🎤 Madonna o Bibbia? 📖</button>
+  </div>
+
+  <main class="card" id="game-container"></main>
+
+  <script>
+    const gamesData = {
+      lodi: {
+        type: 'quiz',
+        questions: [
+          {
+            q: "A quale civiltà o epoca storica è legata l'antica città di Laus Pompeia, il cui sito archeologico si trova a Lodi Vecchio?",
+            opts: ["Longobarda", "Romana", "Etrusca", "Greca"],
+            ans: 1,
+            exp: "Laus Pompeia fu un importante municipio romano fondato nel I secolo a.C. e intitolato al console Gneo Pompeo Strabone."
+          },
+          {
+            q: "In quale anno fu firmata la celebre 'Pace di Lodi', trattato che sancì un equilibrio tra gli Stati italiani del Rinascimento?",
+            opts: ["1354", "1525", "1454", "1402"],
+            ans: 2,
+            exp: "Il 9 aprile 1454 fu firmato lo storico accordo tra Francesco Sforza di Milano e la Repubblica di Venezia."
+          },
+          {
+            q: "Perché la città di Lodi è storicamente legata all'imperatore Federico Barbarossa?",
+            opts: [
+              "Perché vi morì durante la terza crociata nel 1190",
+              "Perché vi firmò la prima Magna Charta comunale",
+              "Perché vi fu sconfitto dalla Lega Lombarda",
+              "Perché nel 1158 pose la prima pietra della nuova Lodi sul colle Eghezzone"
+            ],
+            ans: 3,
+            exp: "Alleato dei lodigiani dopo la distruzione della vecchia città da parte dei milanesi, il Barbarossa rifondò Lodi nel 1158."
+          },
+          {
+            q: "Quali sono i due fiumi principali che segnano la geografia del territorio lodigiano?",
+            opts: ["Adda e Lambro", "Po e Ticino", "Oglio e Serio", "Mincio e Chiese"],
+            ans: 0,
+            exp: "L'Adda scorre ad est bagnando Lodi, mentre il Lambro attraversa la parte occidentale del territorio prima di confluire nel Po."
+          },
+          {
+            q: "Quale tra i seguenti comuni NON appartiene alla Provincia di Lodi?",
+            opts: ["Codogno", "Casalpusterlengo", "Sant'Angelo Lodigiano", "Crema"],
+            ans: 3,
+            exp: "Crema è il centro principale del Cremasco e appartiene amministrativamente alla provincia di Cremona."
+          },
+          {
+            q: "Quale edificio religioso a pianta ottagonale, capolavoro rinascimentale progettato da Giovanni Battagio, si trova a Lodi?",
+            opts: ["Il Duomo di Lodi", "Il Tempio Civico dell'Incoronata", "La Basilica di San Bassiano", "L'Abbazia di Chiaravalle"],
+            ans: 1,
+            exp: "Il Tempio Civico dell'Incoronata è uno dei gioielli del Rinascimento lombardo, celebre per i suoi ori e le opere dei Piazza."
+          },
+          {
+            q: "In quale comune del Lodigiano sorge il maestoso Castello Morando Bolognini?",
+            opts: ["Lodi Vecchio", "Maleo", "Sant'Angelo Lodigiano", "Castiglione d'Adda"],
+            ans: 2,
+            exp: "Il castello sorge a Sant'Angelo Lodigiano ed è legato alla storia dei conti Bolognini e di Santa Francesca Cabrini."
+          },
+          {
+            q: "Che cos'è la 'Raspadüra', specialità gastronomica tipica del Lodigiano?",
+            opts: [
+              "Un dolce rustico alle mandorle e miele",
+              "Uno stufato di maiale nel vino bianco",
+              "Il formaggio Grana raschiato in sottilissime sfoglie con un coltello apposito",
+              "Una pasta fresca ripiena di ricotta ed erbe"
+            ],
+            ans: 2,
+            exp: "In dialetto lodigiano significa 'raschiatura' e si ottiene passando una lama flessibile su forme giovani di formaggio."
+          },
+          {
+            q: "Qual è l'ingrediente caratteristico che ricopre la superficie della Tortionata lodigiana?",
+            opts: ["Mandorle", "Mele renette e cannella", "Farina di castagne e pinoli", "Cioccolato fondente"],
+            ans: 0,
+            exp: "La Tortionata è una torta secca e molto friabile a base di burro, zucchero e farina, ricoperta di mandorle."
+          },
+          {
+            q: "Chi è il Santo Patrono di Lodi, festeggiato il 19 gennaio con la tradizionale 'Zuppa dei poveri'?",
+            opts: ["Sant'Ambrogio", "San Carlo Borromeo", "San Francesco d'Assisi", "San Bassiano"],
+            ans: 3,
+            exp: "San Bassiano fu vescovo di Lodi nel IV secolo e amico di Sant'Ambrogio; a lui è dedicata la basilica di Lodi Vecchio."
+          }
+        ]
+      },
+      madonna: {
+        type: 'quote',
+        questions: [
+          {
+            q: "«Non importa chi sei, non importa cosa hai fatto, non importa da dove vieni: puoi sempre cambiare, diventare una versione migliore di te stesso.»",
+            ans: "Madonna",
+            exp: "Madonna — Dichiarazione celebre della popstar sul tema della reinvenzione personale."
+          },
+          {
+            q: "«Meglio un piatto di verdura dove c'è amore, che un bue ingrassato dove c'è odio.»",
+            ans: "Bibbia",
+            exp: "Bibbia — Libro dei Proverbi (15, 17)."
+          },
+          {
+            q: "«Non c'è nulla di nuovo sotto il sole.»",
+            ans: "Bibbia",
+            exp: "Bibbia — Ecclesiaste / Qoelet (1, 9)."
+          },
+          {
+            q: "«Ascolta tutte le persone che ti parlano, ma non fidarti di nessuno.»",
+            ans: "Madonna",
+            exp: "Madonna — Tratta da un'intervista rilasciata negli anni '90 sulla gestione del successo."
+          },
+          {
+            q: "«Chi ama il denaro non sarà mai sazio di denaro, e chi ama la ricchezza non ne trarrà profitto.»",
+            ans: "Bibbia",
+            exp: "Bibbia — Ecclesiaste / Qoelet (5, 9)."
+          },
+          {
+            q: "«Le grandi acque non possono spegnere l'amore né i fiumi travolgerlo.»",
+            ans: "Bibbia",
